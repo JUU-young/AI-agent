@@ -1,3 +1,9 @@
 __pycache__/
 .git/
 .pyc
+
+# 로컬 사용자 데이터 (프로필, 시간표, 저장한 공고 등)
+user_*.json
+user_*.json.tmp
+.venv/
+nicegui/

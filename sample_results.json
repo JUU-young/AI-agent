@@ -1,0 +1,178 @@
+{
+  "_note": "화면 개발용 가짜 공고입니다. 실제 공고가 아니며, URL도 example.com 자리표시자입니다. eligibility~contact 는 agent-kit schema.json 과 같은 항목이고, null 은 '본문에서 확인되지 않음'입니다.",
+  "items": [
+    {
+      "id": "sample-1",
+      "title": "2026 겨울방학 캠퍼스 SW 해커톤",
+      "organizer": "강원대학교 SW중심대학사업단",
+      "deadline": "2026-12-19",
+      "summary": "48시간 동안 지역 문제를 푸는 앱·웹 서비스를 팀으로 개발하는 해커톤입니다.",
+      "url": "https://example.com/notices/1",
+      "tags": [
+        "공모전",
+        "IT·SW"
+      ],
+      "campus": [
+        "전체"
+      ],
+      "eligibility": "강원대학교 재학생·휴학생 (전공 무관, 3~4명이 한 팀)",
+      "schedule": "2026-12-27 ~ 2026-12-29 (48시간, 춘천캠퍼스)",
+      "benefit": "대상 200만 원 등 총상금 500만 원",
+      "team": "team",
+      "apply": "사업단 누리집에서 팀 단위로 온라인 신청",
+      "contact": null
+    },
+    {
+      "id": "sample-2",
+      "title": "강원 청년 로컬 크리에이터 서포터즈 5기",
+      "organizer": "강원지역 청년센터",
+      "deadline": "2026-12-23",
+      "summary": "강원도 로컬 브랜드를 취재해 SNS 콘텐츠를 만드는 3개월 대외활동입니다.",
+      "url": "https://example.com/notices/2",
+      "tags": [
+        "대외활동",
+        "마케팅",
+        "지역사회"
+      ],
+      "campus": [
+        "전체"
+      ],
+      "eligibility": "강원도에 살거나 도내 대학에 다니는 청년 (전공·학년 무관)",
+      "schedule": "2027년 1월 ~ 3월 (3개월, 월 2회 취재)",
+      "benefit": "활동비 월 10만 원, 수료증, 우수 활동자 시상",
+      "team": "individual",
+      "apply": "온라인 지원서 제출",
+      "contact": null
+    },
+    {
+      "id": "sample-3",
+      "title": "학생 창업 아이디어 경진대회",
+      "organizer": "강원대학교 창업지원단",
+      "deadline": "2027-01-09",
+      "summary": "예비 창업 아이디어를 사업계획서로 정리해 제출하면 시제품 제작비를 지원합니다.",
+      "url": "https://example.com/notices/3",
+      "tags": [
+        "공모전",
+        "창업"
+      ],
+      "campus": [
+        "춘천",
+        "삼척"
+      ],
+      "eligibility": "춘천·삼척캠퍼스 재학생 (개인 또는 팀)",
+      "schedule": "서류 심사 뒤 2027-01-20 발표 평가",
+      "benefit": "시제품 제작비 최대 300만 원",
+      "team": "both",
+      "apply": "사업계획서를 이메일로 제출",
+      "contact": null
+    },
+    {
+      "id": "sample-4",
+      "title": "삼척 해변 환경 정화 봉사단 모집",
+      "organizer": "삼척캠퍼스 학생지원팀",
+      "deadline": "2027-01-15",
+      "summary": "겨울 해변 쓰레기 모니터링과 정화 활동에 참여할 봉사단원을 모집합니다.",
+      "url": "https://example.com/notices/4",
+      "tags": [
+        "봉사",
+        "환경",
+        "지역사회"
+      ],
+      "campus": [
+        "삼척"
+      ],
+      "eligibility": "삼척캠퍼스 재학생",
+      "schedule": "2027년 1월 ~ 2월 주말 4회",
+      "benefit": "봉사 시간 인정 (1회 4시간)",
+      "team": "individual",
+      "apply": null,
+      "contact": null
+    },
+    {
+      "id": "sample-5",
+      "title": "캠퍼스 홍보 포스터 디자인 공모전",
+      "organizer": "대학 홍보실",
+      "deadline": "2027-01-31",
+      "summary": "새 학기 캠퍼스 홍보 포스터 시안을 공모하며, 입상작은 실제 홍보물에 쓰입니다.",
+      "url": "https://example.com/notices/5",
+      "tags": [
+        "공모전",
+        "디자인"
+      ],
+      "campus": [
+        "전체"
+      ],
+      "eligibility": null,
+      "schedule": null,
+      "benefit": "최우수 100만 원, 입상작은 실제 홍보물에 사용",
+      "team": "both",
+      "apply": "시안 파일을 이메일로 제출",
+      "contact": null
+    },
+    {
+      "id": "sample-6",
+      "title": "글로벌 단기 해외연수 프로그램 참가자 모집",
+      "organizer": "국제교류본부",
+      "deadline": "2027-02-20",
+      "summary": "여름방학 4주 동안 해외 협정대학에서 어학·문화 프로그램에 참여합니다.",
+      "url": "https://example.com/notices/6",
+      "tags": [
+        "해외연수",
+        "장학금"
+      ],
+      "campus": [
+        "춘천",
+        "강릉"
+      ],
+      "eligibility": "춘천·강릉캠퍼스 2~3학년 재학생, 직전 학기 평점 3.0 이상, 공인 어학 성적 필요",
+      "schedule": "2027년 여름방학 중 4주",
+      "benefit": "프로그램비 일부를 장학금으로 지원",
+      "team": "individual",
+      "apply": "국제교류본부 누리집에서 온라인 신청",
+      "contact": null
+    },
+    {
+      "id": "sample-7",
+      "title": "지역 기업 동계 현장실습(인턴) 참여 학생 모집",
+      "organizer": "현장실습지원센터",
+      "deadline": "2026-12-05",
+      "summary": "강원 지역 IT·제조 기업에서 6주간 현장실습을 하고 학점을 인정받습니다.",
+      "url": "https://example.com/notices/7",
+      "tags": [
+        "취업·인턴",
+        "IT·SW"
+      ],
+      "campus": [
+        "전체"
+      ],
+      "eligibility": "3~4학년 재학생",
+      "schedule": "2026-12-22 부터 6주",
+      "benefit": "학점 인정, 실습 지원비",
+      "team": "individual",
+      "apply": "현장실습 시스템에서 신청",
+      "contact": null
+    },
+    {
+      "id": "sample-8",
+      "title": "강릉 관광 콘텐츠 영상 공모전",
+      "organizer": "강릉캠퍼스 학생처",
+      "deadline": "2026-12-12",
+      "summary": "강릉의 숨은 명소를 1분 영상으로 소개하는 공모전입니다.",
+      "url": "https://example.com/notices/8",
+      "tags": [
+        "공모전",
+        "마케팅",
+        "지역사회"
+      ],
+      "campus": [
+        "강릉"
+      ],
+      "eligibility": "강릉캠퍼스 재학생 (개인 또는 팀)",
+      "schedule": null,
+      "benefit": "총상금 300만 원",
+      "team": "both",
+      "apply": "영상 링크를 온라인 양식으로 제출",
+      "contact": null
+    }
+  ]
+}

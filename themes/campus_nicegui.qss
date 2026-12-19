@@ -1,0 +1,638 @@
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+
+밝은 화면: 새로 추가한 페이지 (홈 대시보드 / 내 프로필 / 추천 결과 / 시간표 / 메모)
+NiceGUI(Quasar)의 기본 모양을 참고했다. modules/theme.py 가 LIGHT 일 때 이 파일을 각 페이지에 건다.
+홈 대시보드만은 Tabler 대시보드를 참고한 모양이다 (아래 "Home dashboard").
+어두운 화면은 themes/campus.qss (선택자가 같다. 한쪽에 이름을 더하면 다른 쪽에도 더한다).
+
+  primary  #5898d4   진한 파랑 #3874c8   옅은 파랑 #ebf3fa, #dce9f7
+  positive #21ba45   negative #c10015    warning #f2c037   info #31ccec   secondary #26a69a
+  글자 #212121   흐린 글자 #666666, #757575   더 흐린 글자 #9e9e9e
+  카드: 흰 바탕 + 1px #e0e0e0 테두리 + 둥근 모서리 4px (Quasar 의 bordered card)
+  입력칸: 1px #c2c2c2 테두리, 포커스는 primary (Quasar 의 outlined field)
+
+///////////////////////////////////////////////////////////////////////////////////////////////// */
+
+/* Page text */
+#recPageTitle {
+	font: 600 16pt "Segoe UI";
+	color: #212121;
+}
+#recPageSubtitle {
+	color: #666666;
+}
+#recFieldLabel {
+	color: #666666;
+	font-weight: 600;
+	padding-top: 4px;
+}
+#recStatus { color: #666666; }
+#recStatus[level="loading"] { color: #3874c8; }
+#recStatus[level="error"] { color: #c10015; }
+
+/* Profile form box */
+#recSection {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+#recMemo {
+	background-color: #ffffff;
+}
+
+/* 펼친 목록과 오른쪽 클릭 메뉴.
+   페이지 안에서는 앱 스타일(nicegui_light.qss)의 바탕색이 닿지 않아 컴퓨터의 기본 색으로 칠해진다.
+   윈도우가 어두운 모드여도 흰 바탕에 검은 글자로 보이도록 여기에서 정한다. */
+QComboBox QAbstractItemView {
+	background-color: #ffffff;
+	color: #212121;
+	border: 1px solid #c2c2c2;
+	padding: 6px;
+	outline: none;
+	selection-background-color: #dce9f7;
+	selection-color: #212121;
+}
+QMenu {
+	background-color: #ffffff;
+	color: #212121;
+	border: 1px solid #c2c2c2;
+	padding: 4px;
+}
+QMenu::item { padding: 4px 18px; }
+QMenu::item:selected { background-color: #dce9f7; color: #212121; }
+QMenu::item:disabled { color: #9e9e9e; }
+QMenu::separator { height: 1px; background-color: #e0e0e0; margin: 4px 0px; }
+
+/* Interest tags (checkable): Quasar 의 chip */
+#pagesContainer QPushButton#recTag {
+	background-color: #e0e0e0;
+	border: 1px solid #e0e0e0;
+	border-radius: 16px;
+	padding: 0px 12px;
+	color: #212121;
+	font-weight: 400;
+}
+#pagesContainer QPushButton#recTag:hover {
+	background-color: #d3d3d3;
+	border: 1px solid #d3d3d3;
+}
+#pagesContainer QPushButton#recTag:checked {
+	background-color: #5898d4;
+	border: 1px solid #5898d4;
+	color: #ffffff;
+	font-weight: 600;
+}
+
+/* Primary action */
+#pagesContainer QPushButton#recPrimaryButton {
+	background-color: #5898d4;
+	border: 1px solid #5898d4;
+	border-radius: 3px;
+	color: #ffffff;
+	font-weight: 700;
+	padding: 0px 18px;
+}
+#pagesContainer QPushButton#recPrimaryButton:hover {
+	background-color: #6ba5db;
+	border: 1px solid #6ba5db;
+}
+#pagesContainer QPushButton#recPrimaryButton:pressed {
+	background-color: #4683c0;
+	border: 1px solid #4683c0;
+}
+#pagesContainer QPushButton#recPrimaryButton:disabled {
+	background-color: #e0e0e0;
+	border: 1px solid #e0e0e0;
+	color: #9e9e9e;
+}
+
+/* Results list */
+QScrollArea[pageScroll="true"],
+QScrollArea[pageScroll="true"] #qt_scrollarea_viewport,
+#pageBody {
+	background: transparent;
+	border: none;
+}
+#recEmpty {
+	color: #666666;
+	font-size: 11pt;
+	background-color: #fafafa;
+	border: 1px dashed #c2c2c2;
+	border-radius: 4px;
+	padding: 20px;
+}
+
+/* Card */
+#recCard {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-left: 4px solid #5898d4;
+	border-radius: 4px;
+}
+#recCard[expired="true"] {
+	background-color: #fafafa;
+	border-left: 4px solid #bdbdbd;
+}
+#recCardTitle {
+	font: 600 12pt "Segoe UI";
+	color: #212121;
+}
+#recCard[expired="true"] #recCardTitle,
+#recCard[expired="true"] #recCardSummary {
+	color: #9e9e9e;
+}
+#recCardMeta {
+	color: #3874c8;
+	font-size: 9pt;
+}
+#recCardSummary {
+	color: #424242;
+}
+
+/* D-day badge: Quasar 의 badge */
+#recBadge {
+	border-radius: 4px;
+	padding: 2px 10px;
+	font: 700 9pt "Segoe UI";
+	min-width: 44px;
+}
+#recBadge[level="normal"]  { background-color: #21ba45; color: #ffffff; }
+#recBadge[level="soon"]    { background-color: #f2c037; color: #212121; }
+#recBadge[level="urgent"]  { background-color: #c10015; color: #ffffff; }
+#recBadge[level="expired"] { background-color: #e0e0e0; color: #757575; }
+#recBadge[level="unknown"] { background-color: #9e9e9e; color: #ffffff; }
+
+/* Card link button: Quasar 의 outline 버튼 */
+#pagesContainer QPushButton#recLinkButton {
+	padding: 0px 14px;
+	background-color: #ffffff;
+	border: 1px solid #5898d4;
+	border-radius: 3px;
+	color: #3874c8;
+	font-weight: 600;
+}
+#pagesContainer QPushButton#recLinkButton:hover {
+	background-color: #ebf3fa;
+}
+#pagesContainer QPushButton#recLinkButton:pressed {
+	background-color: #dce9f7;
+}
+#pagesContainer QPushButton#recLinkButton:disabled {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	color: #9e9e9e;
+}
+
+/* Collapsed "excluded" section header */
+#pagesContainer QPushButton#recExcludedToggle {
+	text-align: left;
+	padding-left: 12px;
+	background-color: transparent;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	color: #666666;
+	font-weight: 400;
+}
+#pagesContainer QPushButton#recExcludedToggle:hover {
+	color: #212121;
+	background-color: #fafafa;
+	border: 1px solid #9e9e9e;
+}
+
+/* Badge: big variant (home 마감 임박) */
+#recBadge[size="big"] {
+	font: 800 12pt "Segoe UI";
+	border-radius: 4px;
+	padding: 4px 14px;
+}
+
+/* Bookmark star */
+#pagesContainer QPushButton#recStar {
+	background-color: transparent;
+	border: none;
+	font-size: 15pt;
+	font-weight: 400;
+	color: #9e9e9e;
+	padding: 0px;
+}
+#pagesContainer QPushButton#recStar:hover { color: #f2c037; }
+#pagesContainer QPushButton#recStar:checked { color: #f2c037; }
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Home dashboard. Tabler(tabler.io) 대시보드의 모양을 참고했다:
+  옅은 회색 바탕 위의 흰 카드 / 카드마다 제목 줄 / 가는 줄로 나눈 목록 / 옅은 색 바탕의 배지 / 흰 버튼
+
+  바탕 #f6f8fb (홈 화면일 때의 #pagesContainer. nicegui_light.qss)
+  카드 테두리 #dce1e7   카드 안의 줄 #e6e7e9   글자 #182433   흐린 글자 #667382
+  초록 #2fb344   빨강 #d63939   노랑 #f59f00   청록 #0ca678   (배지의 바탕은 그 색을 흰색에 10% 섞은 색)
+  강조하는 파랑은 앱의 다른 화면과 같은 #5898d4, #3874c8, 옅은 파랑 #ebf3fa
+
+다른 화면과 같이 쓰는 이름(#recBadge, #recLinkButton, #memoRow …)은 "#home" 이나 "#homeCard" 를 앞에 붙여
+홈 화면에서만 모양을 바꾼다. */
+#homeGreeting {
+	font: 600 15pt "Segoe UI";
+	color: #182433;
+}
+#home #recPageSubtitle { color: #667382; }
+
+/* 카드: 제목 줄(#homeCardHeader) + 본문. 숫자 칸(#homeTile)과 프로필 입력 안내(#homeSetupCard)도 같은 상자 */
+#homeCard, #homeTile, #homeSetupCard {
+	background-color: #ffffff;
+	border: 1px solid #dce1e7;
+	border-radius: 6px;
+}
+#homeSetupCard { border-left: 3px solid #5898d4; }
+#homeSetupTitle {
+	font: 600 12pt "Segoe UI";
+	color: #182433;
+}
+#homeCardHeader {
+	border: none;
+	border-bottom: 1px solid #e6e7e9;
+}
+#homeSectionTitle {
+	font: 600 11pt "Segoe UI";
+	color: #182433;
+}
+/* 제목 옆의 개수 */
+#homeCount {
+	background-color: #f1f3f5;
+	border-radius: 4px;
+	padding: 1px 7px;
+	font: 600 9pt "Segoe UI";
+	color: #667382;
+}
+/* 목록의 줄과 줄 사이 */
+#homeLine {
+	background-color: #e6e7e9;
+	border: none;
+}
+
+/* 빠른 검색 */
+QLineEdit#homeSearch {
+	background-color: #ffffff;
+	font-size: 11pt;
+	border: 1px solid #dce1e7;
+	border-radius: 6px;
+	padding-left: 14px;
+	color: #182433;
+}
+QLineEdit#homeSearch:hover { border: 1px solid #b8c0cc; }
+QLineEdit#homeSearch:focus { border: 1px solid #5898d4; }
+#pagesContainer #home QPushButton#recPrimaryButton { border-radius: 6px; }
+
+/* 흰 버튼: 카드 제목 줄의 버튼, 프로필 수정, 원문 보기 */
+#pagesContainer QPushButton#homeTextButton,
+#pagesContainer #home QPushButton#recLinkButton {
+	background-color: #ffffff;
+	border: 1px solid #dce1e7;
+	border-radius: 4px;
+	color: #182433;
+	font-weight: 600;
+	padding: 0px 12px;
+}
+#pagesContainer QPushButton#homeTextButton:hover,
+#pagesContainer #home QPushButton#recLinkButton:hover {
+	background-color: #f6f8fb;
+	border: 1px solid #c3cbd6;
+}
+#pagesContainer QPushButton#homeTextButton:pressed,
+#pagesContainer #home QPushButton#recLinkButton:pressed {
+	background-color: #ebeff4;
+}
+#pagesContainer #home QPushButton#recLinkButton:disabled {
+	background-color: #ffffff;
+	border: 1px solid #e6e7e9;
+	color: #a5adb9;
+}
+
+/* 보여 줄 것이 없을 때의 안내 글 */
+#homePlaceholder {
+	color: #667382;
+	background-color: transparent;
+	padding: 20px 16px;
+}
+
+/* 숫자 칸: 색 아이콘 | 이름과 숫자 | 설명 */
+#homeTileTitle { font: 600 9pt "Segoe UI"; color: #667382; }
+#homeTileNumber { font: 700 14pt "Segoe UI"; color: #182433; }
+#homeTileCaption { color: #667382; font-size: 9pt; }
+
+/* 목록 행 (추천, 저장, 수업, 메모)과 마감 임박 칸: 테두리 없이 카드 안에 놓인다.
+   왼쪽 2px 는 "진행 중인 수업", "오늘 메모"를 표시하는 색 줄의 자리 */
+#homeRow, #homeClassRow, #homeCard #memoRow {
+	background-color: transparent;
+	border: none;
+	border-left: 2px solid transparent;
+	border-radius: 0px;
+}
+#homeRow { padding: 2px 8px 2px 2px; }
+#homeCard #memoRow { padding: 2px 4px 2px 2px; }
+#homeCard #memoRow:hover { background-color: #f6f8fb; }
+#homeCard #memoRow[level="today"] { border-left: 2px solid #5898d4; }
+#homeUrgentCard {
+	background-color: transparent;
+	border: none;
+}
+#home #homeRowTitle { color: #182433; font-weight: 600; }
+#home #homeRowSub { color: #667382; font-size: 9pt; }
+#home #recCardTitle {
+	font: 600 11pt "Segoe UI";
+	color: #182433;
+}
+#home #recCardMeta { color: #667382; }
+/* "외 3개" */
+#homeMore {
+	color: #667382;
+	font-size: 9pt;
+	padding: 8px 16px;
+}
+
+#homeClassRow[level="now"] { border-left: 2px solid #2fb344; }
+#homeClassRow[level="next"] { border-left: 2px solid #5898d4; }
+#homeClassRow[level="done"] #homeRowTitle,
+#homeClassRow[level="done"] #ttTime { color: #a5adb9; }
+#homeClassStatus {
+	border-radius: 4px;
+	padding: 2px 8px;
+	font: 700 9pt "Segoe UI";
+}
+#homeClassStatus[level="now"] { background-color: #eaf7ec; color: #1f8a37; }
+#homeClassStatus[level="next"] { background-color: #ebf3fa; color: #3874c8; }
+
+/* 배지: 옅은 바탕에 같은 색의 짙은 글자 */
+#home #recBadge[level="normal"]  { background-color: #eaf7ec; color: #1f8a37; }
+#home #recBadge[level="soon"]    { background-color: #fef5e6; color: #b76e00; }
+#home #recBadge[level="urgent"]  { background-color: #fbebeb; color: #d63939; }
+#home #recBadge[level="expired"] { background-color: #f1f3f5; color: #8a94a3; }
+#home #recBadge[level="unknown"] { background-color: #f1f3f5; color: #667382; }
+#home #recBadge[size="big"] {
+	font: 700 11pt "Segoe UI";
+	padding: 3px 12px;
+}
+#home #memoPill[level="today"] { background-color: #ebf3fa; color: #3874c8; }
+#home #memoPill[level="soon"]  { background-color: #fef5e6; color: #b76e00; }
+#home #memoPill[level="later"] { background-color: #e7f6f2; color: #0a8a64; }
+#home #memoPill[level="past"]  { background-color: #f1f3f5; color: #8a94a3; }
+
+/* 저장(★) */
+#pagesContainer #home QPushButton#recStar { color: #a5adb9; }
+#pagesContainer #home QPushButton#recStar:hover { color: #f59f00; }
+#pagesContainer #home QPushButton#recStar:checked { color: #f59f00; }
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Home calendar (한 달 보기). FullCalendar 의 밝은 기본 모양 */
+/* 상자는 홈 화면의 다른 카드(#homeCard)와 같은 모양 */
+#calBox {
+	background-color: #ffffff;
+	border: 1px solid #dce1e7;
+	border-radius: 6px;
+}
+#calTitle {
+	font: 400 16pt "Segoe UI";
+	color: #182433;
+}
+/* 칸 사이의 틈으로 이 바탕색이 보여 선이 된다 */
+#calGrid { background-color: #dddddd; }
+#calWeekday {
+	background-color: #ffffff;
+	color: #212121;
+	font-weight: 700;
+	padding: 4px 0px;
+}
+#calWeekday[day="sun"] { color: #c10015; }
+#calWeekday[day="sat"] { color: #3874c8; }
+
+#calCell { background-color: #ffffff; }
+#calCell:hover { background-color: #f5f5f5; }
+/* 오늘: FullCalendar 의 옅은 노란색 */
+#calCell[today="true"] { background-color: #fffadf; }
+#calCell[today="true"]:hover { background-color: #fff4c2; }
+#calDay { color: #212121; }
+#calDay[day="sun"] { color: #c10015; }
+#calDay[day="sat"] { color: #3874c8; }
+#calCell[today="true"] #calDay { font-weight: 700; }
+#calCell[other="true"] #calDay,
+#calCell[other="true"] #calEventText { color: #bdbdbd; }
+
+/* 일정 한 줄: 색 점 + 제목 */
+#calEvent { border-radius: 3px; }
+#calEvent:hover { background-color: #e6e6e6; }
+#calDot { border-radius: 4px; }
+#calDot[kind="memo"] { background-color: #5898d4; }
+#calDot[kind="deadline"] { background-color: #c10015; }
+#calDot[kind="saved"] { background-color: #f2c037; }
+#calEventText {
+	color: #212121;
+	font: 600 9pt "Segoe UI";
+}
+#calMore {
+	color: #757575;
+	font-size: 8pt;
+	padding-left: 3px;
+}
+#calLegend { color: #757575; font-size: 9pt; }
+
+/* 이전 · 다음 · 오늘: FullCalendar 의 짙은 남색 버튼 */
+#pagesContainer QPushButton#calNav {
+	background-color: #2c3e50;
+	border: none;
+	border-radius: 4px;
+	padding: 0px 12px;
+	color: #ffffff;
+	font-weight: 400;
+}
+#pagesContainer QPushButton#calNav[side="left"] {
+	border-top-right-radius: 0px;
+	border-bottom-right-radius: 0px;
+}
+#pagesContainer QPushButton#calNav[side="right"] {
+	border-top-left-radius: 0px;
+	border-bottom-left-radius: 0px;
+}
+#pagesContainer QPushButton#calNav:hover { background-color: #1e2b37; }
+#pagesContainer QPushButton#calNav:pressed { background-color: #1a252f; }
+#pagesContainer QPushButton#calNav:disabled {
+	background-color: #7b8794;
+	color: #ffffff;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Timetable */
+#ttTime {
+	font: 600 10pt "Consolas";
+	color: #3874c8;
+}
+#ttDayHeader {
+	font: 600 11pt "Segoe UI";
+	color: #212121;
+	padding-top: 6px;
+}
+QTimeEdit {
+	background-color: #ffffff;
+	border: 1px solid #c2c2c2;
+	border-radius: 4px;
+	padding: 0px 6px;
+}
+QTimeEdit:hover { border: 1px solid #757575; }
+QTimeEdit:focus { border: 1px solid #5898d4; }
+#pagesContainer QPushButton#ttDeleteButton {
+	padding: 0px 12px;
+	background-color: #ffffff;
+	border: 1px solid #c10015;
+	border-radius: 3px;
+	color: #c10015;
+	font-weight: 600;
+}
+#pagesContainer QPushButton#ttDeleteButton:hover { background-color: #fbeaec; }
+#pagesContainer QPushButton#ttDeleteButton:pressed { background-color: #f6d5d9; }
+#pagesContainer QPushButton#ttDeleteButton:disabled {
+	border: 1px solid #e0e0e0;
+	color: #9e9e9e;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Web answer (agent-kit 07) */
+#recAnswer {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-left: 4px solid #31ccec;
+	border-radius: 4px;
+}
+#recAnswerText {
+	font-size: 11pt;
+	color: #212121;
+}
+QPlainTextEdit#recLog {
+	background-color: #f5f5f5;
+	border: 1px solid #f5f5f5;
+	border-radius: 4px;
+	padding: 6px;
+	font: 9pt "Consolas";
+	color: #616161;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Memo (달력 + 날짜별 메모장) */
+#memoBox {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+#memoDayTitle {
+	font: 600 14pt "Segoe UI";
+	color: #212121;
+}
+QPlainTextEdit#memoEditor {
+	background-color: #ffffff;
+	border: 1px solid #c2c2c2;
+	border-radius: 4px;
+	padding: 10px;
+	font-size: 11pt;
+	color: #212121;
+}
+QPlainTextEdit#memoEditor:focus { border: 1px solid #5898d4; }
+
+/* 오늘 / 내일 / D-3 / 2일 전 */
+#memoPill {
+	border-radius: 4px;
+	padding: 1px 8px;
+	font: 700 9pt "Segoe UI";
+	min-width: 34px;
+	color: #ffffff;
+}
+#memoPill[level="today"] { background-color: #5898d4; }
+#memoPill[level="soon"]  { background-color: #f2c037; color: #212121; }
+#memoPill[level="later"] { background-color: #26a69a; }
+#memoPill[level="past"]  { background-color: #e0e0e0; color: #757575; }
+
+/* 메모 한 줄 (홈 화면, 메모 목록) */
+#memoRow {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+#memoRow:hover { background-color: #f5f5f5; }
+#memoRow[level="today"] { border-left: 4px solid #5898d4; }
+#memoRow[current="true"] { border: 1px solid #5898d4; background-color: #ebf3fa; }
+#memoRow[level="past"] #homeRowTitle { color: #9e9e9e; }
+
+/* 달력: Quasar 의 date 처럼 머리줄은 primary */
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+	background-color: #5898d4;
+	border-radius: 4px;
+}
+QCalendarWidget QToolButton {
+	background-color: transparent;
+	border: none;
+	border-radius: 4px;
+	color: #ffffff;
+	font: 600 10pt "Segoe UI";
+	padding: 4px 8px;
+	margin: 3px;
+}
+QCalendarWidget QToolButton:hover { background-color: #77ade0; }
+QCalendarWidget QToolButton::menu-indicator { image: none; }
+QCalendarWidget QToolButton#qt_calendar_prevmonth { qproperty-icon: url(:/icons/images/icons/cil-chevron-left.png); }
+QCalendarWidget QToolButton#qt_calendar_nextmonth { qproperty-icon: url(:/icons/images/icons/cil-chevron-right.png); }
+QCalendarWidget QMenu {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	color: #212121;
+}
+QCalendarWidget QMenu::item { padding: 4px 18px; }
+QCalendarWidget QMenu::item:selected {
+	background-color: #5898d4;
+	color: #ffffff;
+}
+QCalendarWidget QSpinBox {
+	background-color: #ffffff;
+	border: none;
+	color: #212121;
+	font: 600 10pt "Segoe UI";
+	selection-background-color: #5898d4;
+	selection-color: #ffffff;
+}
+QCalendarWidget QAbstractItemView {
+	background-color: #ffffff;
+	alternate-background-color: #ffffff;
+	border: none;
+	outline: none;
+	color: #212121;
+	font-size: 10pt;
+	selection-background-color: #5898d4;
+	selection-color: #ffffff;
+}
+/* 이번 달이 아닌 날짜 */
+QCalendarWidget QAbstractItemView:disabled { color: #bdbdbd; }
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Recommendation reasons (로컬 모델 판단 또는 간이 추천) */
+#recFit {
+	border-radius: 4px;
+	padding: 1px 10px;
+	font: 700 9pt "Segoe UI";
+}
+#recFit[level="high"] { color: #1a9938; border: 1px solid #21ba45; }
+#recFit[level="mid"]  { color: #b26a00; border: 1px solid #f2c037; }
+#recFit[level="low"]  { color: #757575; border: 1px solid #bdbdbd; }
+#recWhy {
+	background-color: #f5f5f5;
+	border-radius: 4px;
+}
+#recWhyLabel {
+	color: #3874c8;
+	font-weight: 600;
+	min-width: 62px;
+}
+#recWhyText { color: #212121; }
+#recCardFacts {
+	color: #757575;
+	font-size: 9pt;
+}
+#recSkipWhy { color: #b26a00; }
+
+/* Where the notices come from: real (collected by agent-kit) or sample */
+#recSourceNote { color: #757575; }
+#recSourceNote[level="sample"] { color: #b26a00; }

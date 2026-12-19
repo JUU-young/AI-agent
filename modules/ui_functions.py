@@ -218,9 +218,12 @@ class UIFunctions(MainWindow):
             # IF DOUBLE CLICK CHANGE STATUS
             if event.type() == QEvent.MouseButtonDblClick:
                 QTimer.singleShot(250, lambda: UIFunctions.maximize_restore(self))
-        self.ui.titleRightInfo.mouseDoubleClickEvent = dobleClickMaximizeRestore
 
         if Settings.ENABLE_CUSTOM_TITLE_BAR:
+            # DOUBLE CLICK ON THE CUSTOM TITLE BAR (maximize_restore needs the custom grips created below;
+            # with the system title bar the system handles it)
+            self.ui.titleRightInfo.mouseDoubleClickEvent = dobleClickMaximizeRestore
+
             #STANDARD TITLE BAR
             self.setWindowFlags(Qt.FramelessWindowHint)
             self.setAttribute(Qt.WA_TranslucentBackground)
@@ -250,13 +253,14 @@ class UIFunctions(MainWindow):
             self.ui.closeAppBtn.hide()
             self.ui.frame_size_grip.hide()
 
-        # DROP SHADOW
-        self.shadow = QGraphicsDropShadowEffect(self)
-        self.shadow.setBlurRadius(17)
-        self.shadow.setXOffset(0)
-        self.shadow.setYOffset(0)
-        self.shadow.setColor(QColor(0, 0, 0, 150))
-        self.ui.bgApp.setGraphicsEffect(self.shadow)
+        # DROP SHADOW (only around the frameless window; the system window frame has its own shadow)
+        if Settings.ENABLE_CUSTOM_TITLE_BAR:
+            self.shadow = QGraphicsDropShadowEffect(self)
+            self.shadow.setBlurRadius(17)
+            self.shadow.setXOffset(0)
+            self.shadow.setYOffset(0)
+            self.shadow.setColor(QColor(0, 0, 0, 150))
+            self.ui.bgApp.setGraphicsEffect(self.shadow)
 
         # RESIZE WINDOW
         self.sizegrip = QSizeGrip(self.ui.frame_size_grip)

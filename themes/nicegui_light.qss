@@ -1,0 +1,512 @@
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+
+밝은 화면: 앱의 틀(머리줄, 왼쪽 메뉴, 옆 상자, 아래 줄)과 기본 위젯
+NiceGUI(Quasar)의 기본 모양을 참고했다. modules/theme.py 가 LIGHT 일 때 이 파일을 앱 전체에 건다.
+
+  머리줄·아래 줄   #5898d4  (NiceGUI 의 primary)
+  왼쪽 메뉴        #d7e3f4  (NiceGUI 문서의 page layout 예시에서 왼쪽 서랍 색)
+  옆 상자          #3874c8  (같은 예시의 머리줄 색. 흰 아이콘이 보이도록 진한 쪽을 썼다)
+  바탕 #ffffff / 글자 #212121 / 흐린 글자 #666666 / 테두리 #e0e0e0, #c2c2c2
+
+구조(선택자)는 템플릿의 themes/py_dracula_light.qss 와 같다.
+페이지 안쪽(홈, 프로필, 추천 결과, 시간표, 메모)은 themes/campus_nicegui.qss.
+
+///////////////////////////////////////////////////////////////////////////////////////////////// */
+
+QWidget {
+	color: #212121;
+	font: 10pt "Segoe UI";
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Tooltip */
+QToolTip {
+	color: #fafafa;
+	background-color: #757575;
+	border: 1px solid #757575;
+	padding: 3px 6px;
+	margin: 0px;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Bg App */
+#bgApp {
+	background-color: #ffffff;
+	border: 1px solid #c2c2c2;
+	color: #212121;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Left Menu */
+#leftMenuBg {
+	background-color: #d7e3f4;
+}
+/* 왼쪽 위 모서리는 머리줄과 이어지게 */
+#topLogoInfo {
+	background-color: #5898d4;
+}
+#topLogo {
+	background-color: #5898d4;
+	background-image: url(:/images/images/images/PyDracula.png);
+	background-position: centered;
+	background-repeat: no-repeat;
+}
+#titleLeftApp { font: 63 12pt "Segoe UI Semibold"; color: #ffffff; }
+#titleLeftDescription { font: 8pt "Segoe UI"; color: #e3f2fd; }
+
+/* MENUS */
+#topMenu .QPushButton {
+	background-position: left center;
+	background-repeat: no-repeat;
+	border: none;
+	border-left: 22px solid transparent;
+	background-color: transparent;
+	text-align: left;
+	padding-left: 44px;
+	color: #212121;
+}
+#topMenu .QPushButton:hover {
+	background-color: #c5d6ee;
+}
+#topMenu .QPushButton:pressed {
+	background-color: #b3c9e8;
+	color: #212121;
+}
+#bottomMenu .QPushButton {
+	background-position: left center;
+	background-repeat: no-repeat;
+	border: none;
+	border-left: 20px solid transparent;
+	background-color: transparent;
+	text-align: left;
+	padding-left: 44px;
+	color: #212121;
+}
+#bottomMenu .QPushButton:hover {
+	background-color: #c5d6ee;
+}
+#bottomMenu .QPushButton:pressed {
+	background-color: #b3c9e8;
+	color: #212121;
+}
+#leftMenuFrame {
+	border-top: 3px solid #d7e3f4;
+}
+
+/* Toggle Button */
+#toggleButton {
+	background-position: left center;
+	background-repeat: no-repeat;
+	border: none;
+	border-left: 20px solid transparent;
+	background-color: #c5d6ee;
+	text-align: left;
+	padding-left: 44px;
+	color: #212121;
+}
+#toggleButton:hover {
+	background-color: #b3c9e8;
+}
+#toggleButton:pressed {
+	background-color: #a3bde2;
+	color: #212121;
+}
+
+/* Title Menu */
+#titleRightInfo { padding-left: 10px; }
+
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Extra Tab */
+#extraLeftBox {
+	background-color: #3874c8;
+	color: #ffffff;
+}
+#extraTopBg {
+	background-color: #5898d4;
+}
+
+/* Icon */
+#extraIcon {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-image: url(:/icons/images/icons/icon_settings.png);
+}
+
+/* Label */
+#extraLabel { color: #ffffff; }
+
+/* Btn Close */
+#extraCloseColumnBtn { background-color: rgba(255, 255, 255, 0); border: none; border-radius: 5px; }
+#extraCloseColumnBtn:hover { background-color: #77ade0; border-style: solid; border-radius: 4px; }
+#extraCloseColumnBtn:pressed { background-color: #3874c8; border-style: solid; border-radius: 4px; }
+
+/* Extra Content */
+#extraContent {
+	border-top: 3px solid #3874c8;
+}
+
+/* Extra Top Menus */
+#extraTopMenu .QPushButton {
+	background-position: left center;
+	background-repeat: no-repeat;
+	border: none;
+	border-left: 22px solid transparent;
+	background-color: transparent;
+	text-align: left;
+	padding-left: 44px;
+	color: #ffffff;
+}
+#extraTopMenu .QPushButton:hover {
+	background-color: #4a87d2;
+}
+#extraTopMenu .QPushButton:pressed {
+	background-color: #2f66b3;
+	color: #ffffff;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Content App */
+#contentTopBg {
+	background-color: #5898d4;
+}
+#contentBottom {
+	border-top: 3px solid #ffffff;
+}
+#titleRightInfo {
+	color: #ffffff;
+}
+
+/* Top Buttons */
+#rightButtons .QPushButton { background-color: rgba(255, 255, 255, 0); border: none; border-radius: 5px; }
+#rightButtons .QPushButton:hover { background-color: #77ade0; border-style: solid; border-radius: 4px; }
+#rightButtons .QPushButton:pressed { background-color: #3874c8; border-style: solid; border-radius: 4px; }
+
+/* Theme Settings */
+#extraRightBox { background-color: #3874c8; }
+#themeSettingsTopDetail { background-color: #5898d4; }
+
+/* 홈 화면이 보이는 동안의 페이지 바탕: 옅은 회색 위에 흰 카드가 놓인다 (modules/home.py 가 canvas 를 바꾼다) */
+#pagesContainer[canvas="home"] { background-color: #f6f8fb; }
+
+/* Bottom Bar */
+#bottomBar { background-color: #5898d4; }
+#bottomBar QLabel { font-size: 11px; color: #ffffff; padding-left: 10px; padding-right: 10px; padding-bottom: 2px; }
+
+/* CONTENT SETTINGS */
+/* MENUS */
+#contentSettings .QPushButton {
+	background-position: left center;
+	background-repeat: no-repeat;
+	border: none;
+	border-left: 22px solid transparent;
+	background-color: transparent;
+	text-align: left;
+	padding-left: 44px;
+	color: #ffffff;
+}
+#contentSettings .QPushButton:hover {
+	background-color: #4a87d2;
+}
+#contentSettings .QPushButton:pressed {
+	background-color: #2f66b3;
+	color: #ffffff;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+QTableWidget */
+QTableWidget {
+	background-color: transparent;
+	padding: 10px;
+	border-radius: 4px;
+	gridline-color: #e0e0e0;
+	outline: none;
+}
+QTableWidget::item {
+	border-color: #e0e0e0;
+	padding-left: 5px;
+	padding-right: 5px;
+	gridline-color: #e0e0e0;
+}
+QTableWidget::item:selected {
+	background-color: #5898d4;
+	color: #ffffff;
+}
+QHeaderView::section {
+	background-color: #f5f5f5;
+	max-width: 30px;
+	border: none;
+	border-style: none;
+}
+QTableWidget::horizontalHeader {
+	background-color: #f5f5f5;
+}
+QHeaderView::section:horizontal {
+	border: 1px solid #e0e0e0;
+	background-color: #f5f5f5;
+	padding: 3px;
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	color: #212121;
+}
+QHeaderView::section:vertical {
+	border: 1px solid #e0e0e0;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+LineEdit (Quasar 의 outlined 입력칸) */
+QLineEdit {
+	background-color: #ffffff;
+	border-radius: 4px;
+	border: 1px solid #c2c2c2;
+	padding-left: 10px;
+	selection-color: #ffffff;
+	selection-background-color: #5898d4;
+	color: #212121;
+}
+QLineEdit:hover {
+	border: 1px solid #757575;
+}
+QLineEdit:focus {
+	border: 1px solid #5898d4;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+PlainTextEdit */
+QPlainTextEdit {
+	background-color: #ffffff;
+	border-radius: 4px;
+	border: 1px solid #c2c2c2;
+	padding: 10px;
+	selection-color: #ffffff;
+	selection-background-color: #5898d4;
+	color: #212121;
+}
+QPlainTextEdit QScrollBar:vertical {
+	width: 8px;
+}
+QPlainTextEdit QScrollBar:horizontal {
+	height: 8px;
+}
+QPlainTextEdit:hover {
+	border: 1px solid #757575;
+}
+QPlainTextEdit:focus {
+	border: 1px solid #5898d4;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+ScrollBars */
+QScrollBar:horizontal {
+	border: none;
+	background: #f0f0f0;
+	height: 8px;
+	margin: 0px;
+	border-radius: 4px;
+}
+QScrollBar::handle:horizontal {
+	background: #bdbdbd;
+	min-width: 25px;
+	border-radius: 4px;
+}
+QScrollBar::handle:horizontal:hover {
+	background: #9e9e9e;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+	border: none;
+	background: none;
+	width: 0px;
+}
+QScrollBar::up-arrow:horizontal, QScrollBar::down-arrow:horizontal {
+	background: none;
+}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+	background: none;
+}
+QScrollBar:vertical {
+	border: none;
+	background: #f0f0f0;
+	width: 8px;
+	margin: 0px;
+	border-radius: 4px;
+}
+QScrollBar::handle:vertical {
+	background: #bdbdbd;
+	min-height: 25px;
+	border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover {
+	background: #9e9e9e;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+	border: none;
+	background: none;
+	height: 0px;
+}
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
+	background: none;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+	background: none;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+CheckBox */
+QCheckBox::indicator {
+	border: 2px solid #757575;
+	width: 14px;
+	height: 14px;
+	border-radius: 3px;
+	background: #ffffff;
+}
+QCheckBox::indicator:hover {
+	border: 2px solid #5898d4;
+}
+QCheckBox::indicator:checked {
+	background: #5898d4;
+	border: 2px solid #5898d4;
+	background-image: url(:/icons/images/icons/cil-check-alt.png);
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+RadioButton */
+QRadioButton::indicator {
+	border: 2px solid #757575;
+	width: 14px;
+	height: 14px;
+	border-radius: 9px;
+	background: #ffffff;
+}
+QRadioButton::indicator:hover {
+	border: 2px solid #5898d4;
+}
+QRadioButton::indicator:checked {
+	border: 2px solid #5898d4;
+	background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #5898d4, stop:0.55 #5898d4, stop:0.62 #ffffff, stop:1 #ffffff);
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+ComboBox */
+QComboBox {
+	background-color: #ffffff;
+	border-radius: 4px;
+	border: 1px solid #c2c2c2;
+	padding: 5px;
+	padding-left: 10px;
+	color: #212121;
+}
+QComboBox:hover {
+	border: 1px solid #757575;
+}
+QComboBox:focus, QComboBox:on {
+	border: 1px solid #5898d4;
+}
+QComboBox::drop-down {
+	subcontrol-origin: padding;
+	subcontrol-position: top right;
+	width: 25px;
+	border: none;
+	background-image: url(ngicons:cil-arrow-bottom.png);
+	background-position: center;
+	background-repeat: no-repeat;
+}
+QComboBox QAbstractItemView {
+	color: #212121;
+	background-color: #ffffff;
+	border: 1px solid #c2c2c2;
+	padding: 6px;
+	outline: none;
+	selection-background-color: #dce9f7;
+	selection-color: #212121;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Sliders */
+QSlider::groove:horizontal {
+	border-radius: 2px;
+	height: 4px;
+	margin: 0px;
+	background-color: #d9d9d9;
+}
+QSlider::sub-page:horizontal {
+	border-radius: 2px;
+	background-color: #5898d4;
+}
+QSlider::handle:horizontal {
+	background-color: #5898d4;
+	border: none;
+	width: 14px;
+	margin: -5px 0px;
+	border-radius: 7px;
+}
+QSlider::handle:horizontal:hover {
+	background-color: #77ade0;
+}
+QSlider::handle:horizontal:pressed {
+	background-color: #3874c8;
+}
+
+QSlider::groove:vertical {
+	border-radius: 2px;
+	width: 4px;
+	margin: 0px;
+	background-color: #d9d9d9;
+}
+QSlider::add-page:vertical {
+	border-radius: 2px;
+	background-color: #5898d4;
+}
+QSlider::handle:vertical {
+	background-color: #5898d4;
+	border: none;
+	height: 14px;
+	margin: 0px -5px;
+	border-radius: 7px;
+}
+QSlider::handle:vertical:hover {
+	background-color: #77ade0;
+}
+QSlider::handle:vertical:pressed {
+	background-color: #3874c8;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+CommandLinkButton */
+#pagesContainer QCommandLinkButton {
+	border-radius: 3px;
+	padding: 5px;
+	border: 1px solid #5898d4;
+	background-color: #5898d4;
+	color: #ffffff;
+}
+#pagesContainer QCommandLinkButton:hover {
+	background-color: #6ba5db;
+	border: 1px solid #6ba5db;
+}
+#pagesContainer QCommandLinkButton:pressed {
+	background-color: #4683c0;
+	border: 1px solid #4683c0;
+}
+
+/* /////////////////////////////////////////////////////////////////////////////////////////////////
+Button (Quasar 의 기본 버튼: primary 색으로 채우고 흰 글자) */
+#pagesContainer QPushButton {
+	border: 1px solid #5898d4;
+	border-radius: 3px;
+	background-color: #5898d4;
+	color: #ffffff;
+	font-weight: 600;
+}
+#pagesContainer QPushButton:hover {
+	background-color: #6ba5db;
+	border: 1px solid #6ba5db;
+}
+#pagesContainer QPushButton:pressed {
+	background-color: #4683c0;
+	border: 1px solid #4683c0;
+}
+#pagesContainer QPushButton:disabled {
+	background-color: #e0e0e0;
+	border: 1px solid #e0e0e0;
+	color: #9e9e9e;
+}
