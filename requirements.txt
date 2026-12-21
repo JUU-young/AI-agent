@@ -1,0 +1,12 @@
+pypdf>=4.0
+python-docx>=1.1
+easyocr>=1.7
+# 명사 뽑기(형태소 분석). 없으면 간단한 규칙으로 대신한다
+kiwipiepy>=0.17
+# 문장의 뜻을 벡터로 바꾸는 임베딩 모델(multilingual-e5-small). 분류와 --ask 문항 검색에 쓴다.
+# 없으면 단어 사전·키워드만으로 동작한다
+sentence-transformers>=3.0
+# 웹 화면(app.py)을 쓸 때만 필요
+flask>=3.0
+# 글자 없는 스캔 PDF까지 읽을 때만 필요
+pypdfium2>=4.0
